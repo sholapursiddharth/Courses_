@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courses - SettleMate NextGen</title>
+    <style>
+        /* ================================
+           COLOR PALETTE
+           ================================ */
+        :root {
+            --cosmic-indigo: #101935;
+            --royal-blue: #1A73E8;
+            --mist-white: #F4F6FB;
+            --solar-gold: #FFD700;
+            --aqua: #00C9FF;
+            --cloud-silver: #E8ECF2;
+            --charcoal-gray: #2C2C2C;
+            --graphite-gray: #5F6B7A;
+            --turquoise-blue: #00ADEF;
+            --pale-slate: #D1D9E6;
+            --deep-plum: #2C0E37;
+            --midnight-navy: #0B1C36;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--mist-white);
+            color: var(--graphite-gray);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ================================
+           NAVIGATION BAR
+           ================================ */
+        .navbar {
+            background: var(--cosmic-indigo);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .nav-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            transition: all 0.3s;
+        }
+
+        .nav-link:hover {
+            background: rgba(26, 115, 232, 0.2);
+            color: var(--turquoise-blue);
+        }
+
+        .nav-highlight {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.15), rgba(0, 201, 255, 0.15));
+            border: 1px solid var(--turquoise-blue);
+        }
+
+        .cta-btn {
+            background: linear-gradient(135deg, var(--solar-gold), var(--aqua));
+            color: var(--charcoal-gray);
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 201, 255, 0.5);
+        }
+
+        /* ================================
+           HERO SECTION
+           ================================ */
+        .hero {
+            background: linear-gradient(135deg, var(--cosmic-indigo) 0%, var(--royal-blue) 100%);
+            color: #fff;
+            padding: 5rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.1)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--solar-gold), var(--aqua));
+            color: var(--charcoal-gray);
+            padding: 1rem 3rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 50px;
+            text-decoration: none;
+            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.4);
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 201, 255, 0.6);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #fff;
+            padding: 1rem 3rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border: 2px solid #fff;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: #fff;
+            color: var(--royal-blue);
+        }
+
+        /* ================================
+           SECTION LAYOUT
+           ================================ */
+        .section {
+            padding: 5rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-alt {
+            background: var(--cloud-silver);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--charcoal-gray);
+            text-align: center;
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--graphite-gray);
+            margin-bottom: 3rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* ================================
+           ABOUT COURSE SECTION
+           ================================ */
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .about-card {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            border: 2px solid var(--pale-slate);
+            transition: all 0.3s;
+        }
+
+        .about-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--turquoise-blue);
+            box-shadow: 0 8px 30px rgba(26, 115, 232, 0.2);
+        }
+
+        .about-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .about-card p {
+            color: var(--charcoal-gray);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        /* ================================
+           WHAT YOU'LL LEARN
+           ================================ */
+        .learn-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .learn-item {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            border-left: 5px solid var(--turquoise-blue);
+            transition: all 0.3s;
+        }
+
+        .learn-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 6px 25px rgba(0, 173, 239, 0.3);
+        }
+
+        .learn-item p {
+            color: var(--charcoal-gray);
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        /* ================================
+           PRICING SECTION
+           ================================ */
+        .pricing-container {
+            max-width: 900px;
+            margin: 3rem auto;
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            border: 3px solid var(--turquoise-blue);
+        }
+
+        .pricing-header {
+            background: linear-gradient(135deg, var(--cosmic-indigo), var(--royal-blue));
+            color: #fff;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .pricing-header h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .course-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+        }
+
+        .pricing-details {
+            padding: 3rem;
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .original-price {
+            text-decoration: line-through;
+            color: var(--graphite-gray);
+            font-size: 1.5rem;
+        }
+
+        .offer-price {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--royal-blue);
+        }
+
+        .discount-badge {
+            background: linear-gradient(135deg, var(--solar-gold), var(--aqua));
+            color: var(--charcoal-gray);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+        }
+
+        .includes-list {
+            list-style: none;
+            margin: 2rem 0;
+        }
+
+        .includes-list li {
+            padding: 1rem;
+            border-bottom: 1px solid var(--pale-slate);
+            color: var(--charcoal-gray);
+            font-size: 1.1rem;
+        }
+
+        .includes-list li:last-child {
+            border-bottom: none;
+        }
+
+        .includes-list li::before {
+            content: '✅ ';
+            margin-right: 0.5rem;
+        }
+
+        .limited-offer {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.15), rgba(0, 201, 255, 0.15));
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 2rem;
+            border: 2px solid var(--solar-gold);
+        }
+
+        .limited-offer p {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--charcoal-gray);
+        }
+
+        .secure-payment {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+            color: var(--graphite-gray);
+            font-size: 0.95rem;
+        }
+
+        .secure-payment span::before {
+            content: '🔒 ';
+        }
+
+        /* ================================
+           SATISFACTION ASSURANCE
+           ================================ */
+        .assurance-box {
+            background: linear-gradient(135deg, #fff, var(--cloud-silver));
+            padding: 3rem;
+            border-radius: 16px;
+            margin-top: 3rem;
+            border: 2px solid var(--pale-slate);
+        }
+
+        .assurance-box h3 {
+            color: var(--charcoal-gray);
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .assurance-box p {
+            color: var(--graphite-gray);
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .benefits-row {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .benefit-badge {
+            background: var(--turquoise-blue);
+            color: #fff;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        /* ================================
+           HOW IT WORKS
+           ================================ */
+        .steps-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .step-item {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            background: #fff;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border-left: 5px solid var(--royal-blue);
+        }
+
+        .step-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--turquoise-blue);
+            min-width: 80px;
+        }
+
+        .step-content p {
+            color: var(--charcoal-gray);
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        /* ================================
+           WHY LEARNERS LOVE IT
+           ================================ */
+        .love-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .love-card {
+            background: linear-gradient(135deg, #fff, var(--cloud-silver));
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+        }
+
+        .love-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 25px rgba(0, 173, 239, 0.3);
+        }
+
+        .love-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .love-card p {
+            color: var(--charcoal-gray);
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+
+        /* ================================
+           SUPPORT SECTION
+           ================================ */
+        .support-box {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.15), rgba(0, 201, 255, 0.15));
+            padding: 3rem;
+            border-radius: 16px;
+            text-align: center;
+            border: 2px solid var(--turquoise-blue);
+            margin-top: 3rem;
+        }
+
+        .support-box h3 {
+            color: var(--charcoal-gray);
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .support-box p {
+            font-size: 1.2rem;
+            color: var(--graphite-gray);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        /* ================================
+           FOOTER
+           ================================ */
+        .footer {
+            background: linear-gradient(135deg, var(--deep-plum) 0%, var(--midnight-navy) 100%);
+            color: #fff;
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h4 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--turquoise-blue);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--solar-gold);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-bottom p {
+            opacity: 0.8;
+            margin-bottom: 0.5rem;
+        }
+
+        /* ================================
+           RESPONSIVE DESIGN
+           ================================ */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .offer-price {
+                font-size: 2rem;
+            }
+
+            .step-item {
+                flex-direction: column;
+            }
+
+            .price-row {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">🎬 SettleMate NextGen</div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#courses" class="nav-link">Courses</a></li>
+                <li><a href="#journey" class="nav-link">Journey</a></li>
+                <li><a href="#placement" class="nav-link">Placement</a></li>
+                <li><a href="#internships" class="nav-link">Internships</a></li>
+                <li><a href="#refer" class="nav-link nav-highlight">Refer & Learn 💎</a></li>
+            </ul>
+            <a href="#enroll" class="cta-btn">Get Started</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>🚀 Launch your career in just 4 hours with an AI-powered learning experience that feels like a Netflix series.</h1>
+            <p>From mindset to mock interview — a complete career transformation journey with certificate & internship eligibility included.</p>
+            <div class="hero-buttons">
+                <a href="#enroll" class="btn-primary">🔹 Enroll Now — ₹2,799 (Launch Offer – 71% OFF)</a>
+                <a href="#preview" class="btn-secondary">🎥 Watch Free Preview (Module 1 Clip - 4 min)</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Course -->
+    <section class="section" id="about">
+        <h2 class="section-title">💡 About the Course</h2>
+        <p class="section-subtitle">A cinematic, AI-narrated learning experience that helps you master practical skills for the Next Generation of careers.</p>
+        
+        <div class="about-grid">
+            <div class="about-card">
+                <div class="about-icon">🌍</div>
+                <p>Available in 4+ languages (Hindi, Bengali, Tamil, Telugu, Marathi)</p>
+            </div>
+            <div class="about-card">
+                <div class="about-icon">🤖</div>
+                <p>Human-like AI voiceover + cinematic visuals</p>
+            </div>
+            <div class="about-card">
+                <div class="about-icon">📜</div>
+                <p>Certificate issued instantly after completion</p>
+            </div>
+            <div class="about-card">
+                <div class="about-icon">💼</div>
+                <p>Internship & placement path integrated</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- What You'll Learn -->
+    <section class="section section-alt" id="learn">
+        <h2 class="section-title">🧠 What You'll Learn</h2>
+        <p class="section-subtitle">Real skills for real success — not just theory.</p>
+        
+        <div class="learn-grid">
+            <div class="learn-item">
+                <p>● Develop the right career mindset & confidence</p>
+            </div>
+            <div class="learn-item">
+                <p>● Learn modern AI & productivity tools</p>
+            </div>
+            <div class="learn-item">
+                <p>● Build your LinkedIn + resume that attracts recruiters</p>
+            </div>
+            <div class="learn-item">
+                <p>● Master communication & interview confidence</p>
+            </div>
+            <div class="learn-item">
+                <p>● Explore freelancing & internship opportunities</p>
+            </div>
+            <div class="learn-item">
+                <p>● Design your own 5-year career growth roadmap</p>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 3rem;">
+            <p style="font-size: 1.3rem; color: var(--charcoal-gray); font-weight: 700;">⏱ Total Duration: Approx. 4 Hours</p>
+            <p style="font-size: 1.2rem; color: var(--graphite-gray); margin-top: 1rem;">📜 Certificate: Included | 💼 Internship Eligibility: Auto-unlocked post completion</p>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="section" id="pricing">
+        <h2 class="section-title">💰 Pricing & Offer</h2>
+        <p class="section-subtitle">One Course · One Price · Full Access</p>
+
+        <div class="pricing-container">
+            <div class="pricing-header">
+                <div class="course-title">🎓 The Career Launch Blueprint</div>
+                <p style="font-size: 1.2rem; opacity: 0.9;">(4 hrs AI-Powered Cinematic Course)</p>
+            </div>
+            
+            <div class="pricing-details">
+                <ul class="includes-list">
+                    <li>Full Cinematic AI Course</li>
+                    <li>Certificate of Completion</li>
+                    <li>Internship Eligibility Unlocked</li>
+                    <li>Placement Support (20% success-share model)</li>
+                    <li>Lifetime Access</li>
+                    <li>Multi-language support</li>
+                </ul>
+
+                <div class="price-row">
+                    <div>
+                        <div class="original-price">₹9,699/-</div>
+                        <div class="offer-price">₹2,799/-</div>
+                    </div>
+                    <div class="discount-badge">71% OFF</div>
+                </div>
+
+                <div class="limited-offer">
+                    <p>🕒 Limited-time offer for the first 1,000 learners</p>
+                </div>
+
+                <div style="text-align: center; margin: 2rem 0;">
+                    <a href="#enroll" class="btn-primary" style="font-size: 1.3rem; padding: 1.2rem 3rem;">🚀 Enroll Now — Start Your Transformation Today</a>
+                </div>
+
+                <div class="secure-payment">
+                    <span>Secure payment via Razorpay</span>
+                    <span>Instant dashboard access</span>
+                    <span>GST invoice auto-generated</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Satisfaction Assurance -->
+    <section class="section section-alt" id="assurance">
+        <div class="assurance-box">
+            <h3>💬 Satisfaction Assurance</h3>
+            <p style="text-align: center;"><strong>💡 We care about your learning experience.</strong></p>
+            <p style="text-align: center;">If you face any technical issue or can't access the course, our team will assist or replace access immediately.</p>
+            <p style="text-align: center;">Refunds are considered only for genuine access issues reported within 24 hours of purchase.</p>
+            
+            <div class="benefits-row">
+                <span class="benefit-badge">✅ No hidden fees</span>
+                <span class="benefit-badge">✅ Lifetime access</span>
+                <span class="benefit-badge">✅ Full certificate & internship eligibility</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section" id="how">
+        <h2 class="section-title">🧭 How It Works</h2>
+        
+        <div class="steps-container">
+            <div class="step-item">
+                <div class="step-number">1⃣</div>
+                <div class="step-content">
+                    <p>Enroll Now → Secure checkout via Razorpay</p>
+                </div>
+            </div>
+            <div class="step-item">
+                <div class="step-number">2⃣</div>
+                <div class="step-content">
+                    <p>Start Learning → Watch AI-generated cinematic episodes</p>
+                </div>
+            </div>
+            <div class="step-item">
+                <div class="step-number">3⃣</div>
+                <div class="step-content">
+                    <p>Complete the Course → Auto-issue your certificate</p>
+                </div>
+            </div>
+            <div class="step-item">
+                <div class="step-number">4⃣</div>
+                <div class="step-content">
+                    <p>Apply for Internship → Eligibility unlocks instantly</p>
+                </div>
+            </div>
+            <div class="step-item">
+                <div class="step-number">5⃣</div>
+                <div class="step-content">
+                    <p>Get Placement Support → Transparent 20% success-share only after job</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Learners Love It -->
+    <section class="section section-alt" id="why-love">
+        <h2 class="section-title">💎 Why Learners Love It</h2>
+        
+        <div class="love-grid">
+            <div class="love-card">
+                <div class="love-icon">🎬</div>
+                <p>Netflix-quality AI learning in your own language</p>
+            </div>
+            <div class="love-card">
+                <div class="love-icon">📜</div>
+                <p>Certificate + internship in one course</p>
+            </div>
+            <div class="love-card">
+                <div class="love-icon">💼</div>
+                <p>Transparent placement support</p>
+            </div>
+            <div class="love-card">
+                <div class="love-icon">♾️</div>
+                <p>Lifetime access + future updates</p>
+            </div>
+            <div class="love-card">
+                <div class="love-icon">💰</div>
+                <p>Affordable yet premium-quality education</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Support & Scholarships -->
+    <section class="section" id="support">
+        <h2 class="section-title">❤️ Support & Scholarships</h2>
+        <div class="support-box">
+            <h3>Help a Deserving Learner</h3>
+            <p>You can help a deserving learner join this course through our Support & Donation ❤️ section.</p>
+            <p><strong>100% of all donations go toward student scholarships and platform development (separate from company revenue).</strong></p>
+            <div style="margin-top: 2rem;">
+                <a href="#donate" class="btn-primary">❤️ Donate Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>🌟 SETTLEMATE VISION</h4>
+                <ul>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#mission">Our Mission</a></li>
+                    <li><a href="#team">Team</a></li>
+                </ul>
+            </div
